@@ -10,6 +10,9 @@ permissions:
 jobs:
   release:
     runs-on: ubuntu-latest
+    env:
+      AMO_API_KEY: ${{ secrets.AMO_API_KEY }}
+      AMO_API_SECRET: ${{ secrets.AMO_API_SECRET }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -27,9 +30,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: gh release create "$GITHUB_REF_NAME" dist/neptun-slop-chrome.zip dist/neptun-slop-firefox.zip --generate-notes
       - name: Submit to Firefox Add-ons
-        env:
-          AMO_API_KEY: ${{ secrets.AMO_API_KEY }}
-          AMO_API_SECRET: ${{ secrets.AMO_API_SECRET }}
+        if: env.AMO_API_KEY != ''
         run: >
           npx web-ext sign --channel listed --source-dir dist/firefox
           --upload-source-code dist/neptun-slop-source.zip --amo-metadata amo-metadata.json
