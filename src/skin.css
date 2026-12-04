@@ -1,0 +1,188 @@
+/* Maps Neptun's Angular Material UI onto Slopstrap's tokens; Slopstrap itself only styles .slop-* classes. */
+
+html { background: var(--slop-bg) !important; }
+body.slop-body, body.slop-body .mat-typography, body.slop-body input, body.slop-body button,
+body.slop-body .mat-mdc-table, body.slop-body .mdc-button {
+  font-family: var(--slop-font-sans) !important;
+}
+body.slop-body app-root { position: relative; z-index: 1; display: block; }
+body.slop-body, body.slop-body app-root, body.slop-body neptun-home,
+body.slop-body .neptun-wrapper, body.slop-body router-outlet + * {
+  background-color: transparent !important;
+  color: var(--slop-text) !important;
+}
+body.slop-body #loading-placeholder-index { background: var(--slop-bg) !important; color: var(--slop-text); }
+
+/* header, menus */
+body.slop-body neptun-header, body.slop-body neptun-header > *,
+body.slop-body neptun-main-menu, body.slop-body neptun-mobile-main-menu, body.slop-body neptun-footer {
+  background: rgba(3, 7, 18, 0.6) !important;
+  backdrop-filter: blur(var(--slop-blur)) saturate(160%);
+  border-color: var(--slop-border) !important;
+  color: var(--slop-text) !important;
+}
+body.slop-body neptun-header { border-bottom: 1px solid var(--slop-border-bright) !important; box-shadow: 0 0 calc(30px * var(--slop-glow-strength)) rgba(139, 92, 246, 0.25); }
+body.slop-body neptun-main-menu a, body.slop-body neptun-main-menu span, body.slop-body neptun-main-menu mat-icon { color: var(--slop-text-muted) !important; }
+body.slop-body neptun-main-menu a:hover, body.slop-body neptun-main-menu .active, body.slop-body neptun-main-menu [aria-current="page"] {
+  color: #fff !important;
+  background: linear-gradient(90deg, rgba(168, 85, 247, 0.25), transparent) !important;
+  border-left: var(--slop-border-width) solid var(--slop-purple) !important;
+}
+
+body.slop-body .primary-bg-wrapper { background: transparent !important; }
+body.slop-body neptun-menu-search input { background: transparent !important; border: 0 !important; color: var(--slop-text) !important; }
+body.slop-body neptun-menu-search,
+body.slop-body button.user-menu, body.slop-body neptun-language-dropdown button {
+  background: var(--slop-glass-strong) !important;
+  border: 1px solid var(--slop-border) !important;
+  color: var(--slop-text) !important;
+}
+/* Menu button and search render as one joined control. */
+body.slop-body button.header__main-menu {
+  background: var(--slop-glass-strong) !important;
+  border: 1px solid var(--slop-border) !important; border-right: 0 !important;
+  border-radius: var(--slop-radius-md) 0 0 var(--slop-radius-md) !important;
+  height: 48px !important;
+}
+body.slop-body button.header__main-menu:hover, body.slop-body button.header__main-menu[aria-expanded="true"] { background: rgba(168, 85, 247, 0.25) !important; }
+body.slop-body neptun-menu-search { border-radius: 0 var(--slop-radius-md) var(--slop-radius-md) 0 !important; height: 48px !important; box-sizing: border-box; }
+body.slop-body neptun-menu-search .mat-mdc-text-field-wrapper, body.slop-body neptun-menu-search .mdc-notched-outline > * {
+  background: transparent !important; border: 0 !important; border-radius: 0 !important;
+}
+body.slop-body neptun-menu-search .mat-mdc-text-field-wrapper { height: 46px !important; }
+body.slop-body neptun-menu-search:focus-within { border-color: var(--slop-purple) !important; box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.25); }
+
+/* main menu panel */
+.slop-body .main-menu, .slop-body .main-menu .mat-toolbar, .slop-body .main-menu mat-toolbar-row { background: transparent !important; color: var(--slop-text) !important; }
+.slop-body .main-menu .mat-mdc-menu-item:hover, .slop-body .main-menu .mat-mdc-menu-item[aria-expanded="true"], .slop-body .main-menu .mat-mdc-menu-item.cdk-program-focused {
+  background: linear-gradient(90deg, rgba(168, 85, 247, 0.28), rgba(6, 182, 212, 0.08)) !important;
+}
+body.slop-body neptun-menu-search input::placeholder { color: var(--slop-text-muted) !important; opacity: 1; }
+body.slop-body button.user-menu *, body.slop-body neptun-language-dropdown button * { color: var(--slop-text) !important; }
+body.slop-body footer.footer { background: rgba(3, 7, 18, 0.6) !important; border-top: 1px solid var(--slop-border) !important; }
+
+/* titles get the gradient text */
+body.slop-body h1, body.slop-body h1 *, body.slop-body .institute-name, body.slop-body neptun-primary-title h1, body.slop-body neptun-primary-title h2 {
+  background: transparent !important;
+  color: #f5f3ff !important;
+  font-weight: 800 !important; letter-spacing: -0.03em;
+  text-shadow: 0 0 calc(18px * var(--slop-glow-strength)) rgba(168, 85, 247, 0.8), 0 0 calc(40px * var(--slop-glow-strength)) rgba(6, 182, 212, 0.4);
+}
+body.slop-body h1::after { content: " ✨"; }
+body.slop-body h2, body.slop-body h3, body.slop-body h4 { color: #f1f5f9 !important; letter-spacing: -0.02em; }
+body.slop-body p, body.slop-body .neptun-page-description { color: var(--slop-text-muted) !important; }
+body.slop-body a, body.slop-body a * { color: #c084fc !important; }
+body.slop-body a:hover, body.slop-body a:hover * { color: #38bdf8 !important; }
+
+/* cards: glass + fat left border */
+body.slop-body neptun-card, body.slop-body neptun-info-card, body.slop-body neptun-statistics-card,
+body.slop-body neptun-subject-card, body.slop-body neptun-dashboard-section, body.slop-body neptun-student-card,
+body.slop-body neptun-application-card, body.slop-body neptun-list-item, body.slop-body neptun-card-list-item,
+body.slop-body .mat-mdc-card, body.slop-body .mat-expansion-panel, body.slop-body .mdc-card {
+  background: var(--slop-surface) !important;
+  backdrop-filter: blur(var(--slop-blur));
+  border: 1px solid var(--slop-border) !important;
+  border-left: var(--slop-border-width) solid var(--slop-purple) !important;
+  border-radius: var(--slop-radius-lg) !important;
+  color: var(--slop-text) !important;
+  box-shadow: 0 0 calc(24px * var(--slop-glow-strength)) rgba(139, 92, 246, 0.18) !important;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+body.slop-body neptun-card:hover, body.slop-body neptun-info-card:hover, body.slop-body neptun-subject-card:hover,
+body.slop-body .mat-mdc-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--slop-border-bright) !important;
+  box-shadow: 0 0 calc(40px * var(--slop-glow-strength)) rgba(168, 85, 247, 0.35) !important;
+}
+body.slop-body neptun-card:nth-of-type(5n+2), body.slop-body neptun-info-card:nth-of-type(5n+2), body.slop-body neptun-dashboard-section:nth-of-type(5n+2) { border-left-color: var(--slop-cyan) !important; }
+body.slop-body neptun-card:nth-of-type(5n+3), body.slop-body neptun-info-card:nth-of-type(5n+3), body.slop-body neptun-dashboard-section:nth-of-type(5n+3) { border-left-color: var(--slop-emerald) !important; }
+body.slop-body neptun-card:nth-of-type(5n+4), body.slop-body neptun-info-card:nth-of-type(5n+4), body.slop-body neptun-dashboard-section:nth-of-type(5n+4) { border-left-color: var(--slop-pink) !important; }
+body.slop-body neptun-card:nth-of-type(5n+5), body.slop-body neptun-info-card:nth-of-type(5n+5), body.slop-body neptun-dashboard-section:nth-of-type(5n+5) { border-left-color: var(--slop-amber) !important; }
+
+/* callouts, badges, tags */
+body.slop-body neptun-callout-box, body.slop-body neptun-status-box, body.slop-body neptun-notification-bar {
+  background: rgba(168, 85, 247, 0.08) !important;
+  border-left: var(--slop-border-width) solid var(--slop-purple) !important;
+  border-radius: var(--slop-radius-md) !important;
+  color: var(--slop-text) !important;
+}
+body.slop-body neptun-badge, body.slop-body neptun-tag, body.slop-body .mat-mdc-standard-chip {
+  background: rgba(168, 85, 247, 0.15) !important;
+  border: 1px solid rgba(168, 85, 247, 0.4) !important;
+  border-radius: var(--slop-radius-pill) !important;
+  color: #e9d5ff !important;
+}
+
+/* buttons */
+body.slop-body .mat-mdc-unelevated-button, body.slop-body .mat-mdc-raised-button, body.slop-body .mdc-button--unelevated, body.slop-body .mdc-button--raised,
+body.slop-body button[type="submit"] {
+  background: var(--slop-gradient) !important;
+  color: #fff !important;
+  border-radius: var(--slop-radius-pill) !important;
+  box-shadow: 0 0 calc(20px * var(--slop-glow-strength)) rgba(168, 85, 247, 0.45) !important;
+  font-weight: 600 !important;
+}
+body.slop-body .mat-mdc-unelevated-button:hover, body.slop-body .mat-mdc-raised-button:hover { filter: brightness(1.15); transform: translateY(-1px); }
+body.slop-body .mat-mdc-outlined-button, body.slop-body .mat-mdc-button:not(.mat-mdc-unelevated-button):not(.mat-mdc-raised-button) {
+  background: var(--slop-glass-strong) !important;
+  border: 1px solid var(--slop-border) !important;
+  border-radius: var(--slop-radius-pill) !important;
+  color: var(--slop-text) !important;
+  backdrop-filter: blur(8px);
+}
+body.slop-body .mat-mdc-icon-button, body.slop-body mat-icon { color: #c4b5fd !important; }
+
+/* form fields */
+body.slop-body .mat-mdc-text-field-wrapper, body.slop-body .mdc-text-field {
+  background: rgba(15, 23, 42, 0.7) !important;
+  border-radius: var(--slop-radius-md) !important;
+}
+body.slop-body .mdc-notched-outline > * { border-color: var(--slop-border) !important; }
+body.slop-body .mat-focused .mdc-notched-outline > * { border-color: var(--slop-purple) !important; }
+body.slop-body .mat-mdc-input-element, body.slop-body .mat-mdc-select-value, body.slop-body .mat-mdc-floating-label,
+body.slop-body .mdc-floating-label, body.slop-body input, body.slop-body textarea { color: var(--slop-text) !important; caret-color: var(--slop-cyan); }
+
+/* tables */
+/* Data tables only; the calendar is built from nested tables and keeps its own grid.
+   Cells are opaque because Neptun pins the first column with position: sticky, so no overflow clipping either. */
+body.slop-body .mat-mdc-table {
+  background: transparent !important;
+  border-collapse: separate !important; border-spacing: 0 !important;
+  border-radius: var(--slop-radius-md) !important;
+  box-shadow: 0 0 0 1px var(--slop-border), 0 0 calc(24px * var(--slop-glow-strength)) rgba(139, 92, 246, 0.15);
+}
+body.slop-body .mat-mdc-table .mat-mdc-header-row, body.slop-body .mat-mdc-table thead, body.slop-body .mat-mdc-table .mat-mdc-row { background: transparent !important; }
+body.slop-body .mat-mdc-header-cell {
+  background: #1a1b3e !important;
+  color: #c4b5fd !important;
+  text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.75rem !important;
+  border-bottom: 1px solid var(--slop-border-bright) !important;
+}
+body.slop-body .mat-mdc-cell { background: #0e1528 !important; color: var(--slop-text) !important; border-color: var(--slop-border) !important; }
+body.slop-body .mat-mdc-row:hover > .mat-mdc-cell { background: #1b1838 !important; }
+body.slop-body .mat-mdc-table [class*="sticky"]::before { background: transparent !important; }
+body.slop-body .mat-mdc-table > :first-child > :first-child > :first-child { border-top-left-radius: var(--slop-radius-md); }
+body.slop-body .mat-mdc-table > :first-child > :first-child > :last-child { border-top-right-radius: var(--slop-radius-md); }
+body.slop-body .mat-mdc-table > :last-child > :last-child > :first-child { border-bottom-left-radius: var(--slop-radius-md); }
+body.slop-body .mat-mdc-table > :last-child > :last-child > :last-child { border-bottom-right-radius: var(--slop-radius-md); }
+
+body.slop-body .fc .fc-day-today { background: rgba(168, 85, 247, 0.12) !important; }
+
+/* overlays: dialogs, menus, selects, tooltips */
+.slop-body .mat-mdc-dialog-surface, .slop-body .mat-mdc-dialog-container .mdc-dialog__surface,
+.slop-body .mat-mdc-menu-panel, .slop-body .mat-mdc-select-panel, .slop-body .mat-mdc-autocomplete-panel,
+.slop-body .mat-datepicker-content {
+  background: rgba(11, 17, 32, 0.92) !important;
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--slop-border-bright) !important;
+  border-radius: var(--slop-radius-lg) !important;
+  color: var(--slop-text) !important;
+  box-shadow: 0 0 calc(50px * var(--slop-glow-strength)) rgba(139, 92, 246, 0.35) !important;
+}
+.slop-body .mat-mdc-dialog-title, .slop-body .mat-mdc-dialog-content, .slop-body .mat-mdc-menu-item,
+.slop-body .mat-mdc-option, .slop-body .mat-mdc-menu-item-text { color: var(--slop-text) !important; }
+.slop-body .mat-mdc-menu-item:hover, .slop-body .mat-mdc-option:hover { background: rgba(168, 85, 247, 0.15) !important; }
+.slop-body .cdk-overlay-container { z-index: 1000; }
+
+/* The login wordmark is dark navy; Neptun ships a white variant for dark surfaces. */
+body.slop-body img[src$="neptun-logo.svg"] { content: url("/hallgatoi/assets/images/neptun-logo-white.svg"); }

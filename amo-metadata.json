@@ -1,0 +1,5 @@
+{
+  "categories": { "firefox": ["appearance"] },
+  "summary": { "en-US": "Unofficial dark theme for BME Neptun that makes it look vibecoded: purple gradients, glowing orbs and glass cards." },
+  "version": { "license": "MIT" }
+}

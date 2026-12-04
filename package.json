@@ -1,0 +1,16 @@
+{
+  "name": "neptun-slop",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "lint": "node build.mjs && web-ext lint --source-dir dist/firefox",
+    "package": "node build.mjs && cd dist/chrome && zip -qr ../neptun-slop-chrome.zip . && cd ../.. && web-ext build --source-dir dist/firefox --artifacts-dir dist --filename neptun-slop-firefox.zip --overwrite-dest"
+  },
+  "devDependencies": {
+    "darkreader": "4.9.135",
+    "web-ext": "^8.0.0"
+  }
+}

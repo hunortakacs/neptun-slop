@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "Neptun Slop",
+  "description": "Unofficial dark theme for BME Neptun that makes it look vibecoded with Slopstrap: purple gradients, glowing orbs and glass cards.",
+  "icons": { "16": "icons/16.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "content_scripts": [
+    {
+      "matches": ["https://neptun.bme.hu/hallgatoi/*"],
+      "js": ["content.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    }
+  ]
+}
