@@ -27,10 +27,10 @@ Load `dist/chrome` as an unpacked extension, or `dist/firefox/manifest.json` fro
 
 ## Release
 
-Bump `version` in `package.json`, commit, then tag and push:
-
 ```sh
-git tag v1.0.1 && git push --follow-tags
+npm version patch && git push --follow-tags
 ```
+
+`npm version` bumps `package.json`, commits and creates the annotated tag that triggers the workflow.
 
 The release workflow builds both zips, attaches them to a GitHub release and submits the Firefox build to Firefox Add-ons (repository secrets `AMO_API_KEY` and `AMO_API_SECRET`).
